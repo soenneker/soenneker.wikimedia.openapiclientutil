@@ -45,6 +45,6 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Wikimedia.HttpClients" Version="11.0.204" />
-        <PackageReference Include="Soenneker.Wikimedia.OpenApiClient" Version="11.0.74" />
+        <PackageReference Include="Soenneker.Wikimedia.OpenApiClient" Version="11.0.75" />
     </ItemGroup>
 </Project>
