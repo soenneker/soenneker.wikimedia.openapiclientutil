@@ -18,9 +18,10 @@ public sealed class WikimediaOpenApiClientUtil : IWikimediaOpenApiClientUtil
 
     public WikimediaOpenApiClientUtil(IWikimediaOpenApiHttpClient httpClientProvider)
     {
-        _client = new AsyncSingleton<WikimediaOpenApiClient>(async token =>
+        _client = new AsyncSingleton<WikimediaOpenApiClient>(httpClientProvider, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientProvider.Get(token).NoSync();
+            var clientProvider = (IWikimediaOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
