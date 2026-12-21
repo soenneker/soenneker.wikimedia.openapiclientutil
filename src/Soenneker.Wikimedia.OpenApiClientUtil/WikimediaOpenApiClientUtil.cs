@@ -14,6 +14,7 @@ namespace Soenneker.Wikimedia.OpenApiClientUtil;
 /// <inheritdoc cref="IWikimediaOpenApiClientUtil" />
 public sealed class WikimediaOpenApiClientUtil : IWikimediaOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<WikimediaOpenApiClient> _client;
 
     public WikimediaOpenApiClientUtil(IWikimediaOpenApiHttpClient httpClientProvider)
@@ -23,7 +24,7 @@ public sealed class WikimediaOpenApiClientUtil : IWikimediaOpenApiClientUtil
             var clientProvider = (IWikimediaOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new WikimediaOpenApiClient(requestAdapter);
         });
